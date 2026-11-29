@@ -8,12 +8,6 @@ import HandleWeather
 TEST_DATA = ["Stockholm", "Chennai", "New Delhi"]
 INCORRECT_TEST = ["Lalaland"]
 
-
-
-
-
-
-
 class TestWeather:
 
     def test_API_KEY_exists(self):
