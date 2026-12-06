@@ -10,7 +10,7 @@ from loguru import logger
 import sys
 import time
 from classes.InventoryTracking import InventoryTracking
-
+from classes.Transportation import Transportation
 
 logger.remove()
 logger.add(sys.stdout, format="{time} | {level} | {message}", serialize=True)
@@ -22,64 +22,11 @@ logger.add("logs.json", serialize=True)
 class smartMirror:
     name = []
     apiRequest = APIRequest();
-    def get_sl_details(self):
-        
-        
-        #TODO: Perhaps raise an exception and handle it?
-        
-        url = "https://transport.integration.sl.se/v1/sites/2232/departures?forecast=100"
-        val = self.apiRequest.get_json(url)
-        if not val:
-            return []
-        
-        
-        details_list = []
-        for i, departure in enumerate(val['departures']):
-
-
-            if i < 30:
-                truncated_destination = departure['destination'].split()[0]
-                logger.debug(truncated_destination)
-                if(truncated_destination == ""):
-                    continue
-                else:
-
-                  
-                    if "Danderyds" in truncated_destination:
-                        details_list.append(["  🚌 Dand", departure['display']])
-            else:
-                break
-
-        url = "https://transport.integration.sl.se/v1/sites/9668/departures?forecast=100"
-        val = self.apiRequest.get_json(url)
-        if not val:
-            return []
-        
-        
-        # details_list = []
-        for i, departure in enumerate(val['departures']):
-
-
-            if i < 30:
-                truncated_destination = departure['destination'].split()[0]
-                logger.debug(truncated_destination)
-                if(truncated_destination == ""):
-                    continue
-                else:
-
-                  
-                    if "Stockholm" in truncated_destination:
-                        details_list.append(["🚂 Stockholm", departure['display']])
-            else:
-                break
-
-
-
-        return details_list
 
     def build_web_page(self):
         webpage = buildHtml();
-        out = self.get_sl_details()
+        transportationObj = Transportation()
+        out = transportationObj.get_sl_details()
         if not out:
             return webpage.buildErrorCase(out)
         
@@ -90,13 +37,7 @@ class smartMirror:
         # Weather Segment
         html = webpage.build_UI(out,current_time,date_today,names=self.names)
         return html
-
-
-
     def __init__(self):
-
-
-
         self.names=[]    
         outjson=InventoryTracking.get_overdue()
         if outjson:
