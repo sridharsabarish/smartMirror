@@ -13,8 +13,6 @@ def serve_page():
     smartmirror = smartMirror()
     html = smartmirror.build_web_page()
     return render_template_string(html)
-
-
 @app.route('/meal', methods=['GET'])
 def get_meal_plan():
 

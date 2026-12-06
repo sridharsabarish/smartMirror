@@ -5,11 +5,11 @@ from flask import Flask, render_template_string
 import os
 from dotenv import load_dotenv, find_dotenv
 from classes.buildHtml import buildHtml
-from new_version.APIRequest import APIRequest
+from APIRequest import APIRequest
 from loguru import logger
 import sys
 import time
-
+from classes.InventoryTracking import InventoryTracking
 
 
 logger.remove()
@@ -91,19 +91,14 @@ class smartMirror:
         html = webpage.build_UI(out,current_time,date_today,names=self.names)
         return html
 
-    def get_overdue(self):
-        try:
-            response = self.apiRequest.get_json("http://0.0.0.0:5003/inventory/overdue")
-            # response.raise_for_status()
-            logger.trace(response)
-            return response
-        except requests.exceptions.RequestException as e:
-            logger.error(f"An error occurred: {e}")
-            return None
+
 
     def __init__(self):
-        self.names=[]
-        outjson=self.get_overdue()
+
+
+
+        self.names=[]    
+        outjson=InventoryTracking.get_overdue()
         if outjson:
             size_of_inv=len(outjson['inventory'])
             for i in range(0,size_of_inv):
