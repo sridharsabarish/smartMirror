@@ -13,6 +13,7 @@
 *  Just this info : Yes or No (Green or Red)
     * Need to preserve randomness but avoid the downside of waiting long in snow or similar.
 
+
 # Phase 2:
 ## Indoor Climate
 
@@ -32,3 +33,11 @@
 # Phase 5:
 ## Calendar Integration?
 - Maybe Google or Outlook Integration? 
+
+
+# Phase 6: 
+## HomeAssistant Integration Stuff?
+    - Control the lights of the place without using internet?
+    - Automated Temeperature/Humidity control for better living experience?
+
+## Some kind of 
