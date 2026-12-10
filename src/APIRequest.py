@@ -12,12 +12,6 @@ logger.add(sys.stdout, format="{time} | {level} | {message}", serialize=True)
 logger.add("logs.json", serialize=True)
 
 
-import json
-import paho.mqtt.subscribe as subscribe
-
-
-
-
 class APIRequest:
     def get_json(self, url):
         try:
@@ -45,42 +39,3 @@ class APIRequest:
             print("error". e)
             logger.error(f"An error occurred: {e}")
         return val    
-class MQTT:
-
-    #TODO : Make the username and password part of the .env
-    def __init__(self,port=1883,username="",password="",topic=""):
-        self.username='robot'
-        self.password='robot'
-        self.broker="192.168.0.188"
-        self.port=port
-        self.topic=topic
-
-    def connect_mqtt():
-        return 
-
-
-    def listen_to_mqtt(self,topic):
-        #TODO : Implement the listener
-
-        msg = subscribe.simple(
-            topic,
-            hostname=self.broker,
-            port=1883,
-            auth={
-                "username": self.username,
-                "password": self.password
-            },
-        )
-
-        payload = json.loads(msg.payload.decode("utf-8"))
-
-        print(payload)
-
-
-
-        return {}
-
-class Notify:
-    def sendAlerts(self,message):
-        #TODO: Implement the mechanism to send alerts
-        print("Sending alert : ", message)

@@ -15,7 +15,7 @@ class Transportation:
                         continue
                     else:
                         if "Danderyds" in truncated_destination:
-                            details_list.append(["  🚌 Dand", departure['display']])
+                            details_list.append(["  🚌 Danderyds", departure['display']])
                         if "Stockholm" in truncated_destination:
                             details_list.append(["🚂 Stockholm", departure['display']])                        
                 else:

@@ -1,8 +1,6 @@
 from APIRequest import APIRequest
 import requests
 class InventoryTracking:
-
-
         def get_overdue():
             try:
                 apirequest = APIRequest()
